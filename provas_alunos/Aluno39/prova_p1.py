@@ -8,8 +8,8 @@ INSTRUÇÕES
 - Ao terminar, salve como  prova_p1_SEUNOME.py  e envie o arquivo.
 """
 
-NOME = "__________________________"       # preencha com seu nome completo
-MATRICULA = "__________________________"  # preencha com sua matrícula
+NOME = "Rosa Leticia de Oliveira Nobre"       # preencha com seu nome completo
+MATRICULA = "2026211510472"  # preencha com sua matrícula
 
 
 # ---------------------------------------------------------------------------
@@ -21,8 +21,9 @@ MATRICULA = "__________________________"  # preencha com sua matrícula
 # ---------------------------------------------------------------------------
 
 resposta_1 = """
-Escreva sua resposta aqui, substituindo este texto.
-"""
+A principal diferença entre listas e dicionários em Python está na forma como os dados são organizados e acessados
+os dados em uma lista é uma coleção ordenada de elementos, onde cada elemento é acessado por um índice numérico, começando do zero.
+os dados em um dicionário é uma coleção de pares chave-valor, onde cada elemento é acessado por uma chave única.
 
 
 # ---------------------------------------------------------------------------
@@ -53,8 +54,19 @@ Escreva sua resposta aqui, substituindo este texto.
 # ---------------------------------------------------------------------------
 
 def alunos_aprovados(alunos, media_minima=6.0):
-    # Escreva sua solução aqui, substituindo a linha abaixo.
-    pass
+    # list[str]:
+    aprovados = []
+
+    for aluno in alunos:
+        notas = aluno.get("notas", [])
+        if not notas:
+            continue
+
+        media = sum(notas) / len(notas)
+        if media >= media_minima:
+            aprovados.append(aluno["nome"])
+
+    return sorted(aprovados)
 
 
 # ---------------------------------------------------------------------------
